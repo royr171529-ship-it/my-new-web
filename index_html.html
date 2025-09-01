@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Earn and Grows — Demo</title>
+  <style>
+    :root{--blue:#2d89ef;--green:#47c97f;--bg:#f4f8fb;--card:#fff}
+    *{box-sizing:border-box}
+    body{font-family:Inter,system-ui,Arial, sans-serif;margin:0;background:var(--bg);color:#222}
+    header{background:var(--blue);color:#fff;padding:14px 18px;display:flex;align-items:center;justify-content:space-between}
+    header h1{margin:0;font-size:18px}
+    header nav a{color:#fff;margin-left:12px;text-decoration:none;font-weight:600}
+    .container{max-width:980px;margin:22px auto;padding:0 16px}
+    .banner{background:linear-gradient(90deg,var(--green),#34b07a);color:white;padding:28px;border-radius:10px;text-align:center}
+    .btn{display:inline-block;padding:8px 14px;background:var(--blue);color:#fff;border-radius:8px;text-decoration:none;font-weight:700}
+    .grid{display:grid;grid-template-columns:1fr 320px;gap:18px;margin-top:18px}
+    .card{background:var(--card);padding:14px;border-radius:10px;box-shadow:0 6px 18px rgba(20,40,60,0.06)}
+    .small{font-size:13px;color:#666}
+    label{display:block;margin-top:10px;font-weight:600}
+    input,select,textarea{width:100%;padding:8px;margin-top:6px;border:1px solid #e5e7eb;border-radius:8px}
+    .video-list{display:flex;flex-direction:column;gap:10px}
+    .video-item{display:flex;gap:10px;align-items:center}
+    .video-item button{padding:6px 10px;border-radius:8px;border:0;background:var(--green);color:#fff}
+    .dashboard-stats{display:flex;gap:10px;margin-top:10px}
+    .stat{flex:1;padding:12px;border-radius:8px;background:linear-gradient(180deg,#fff,#f8fbff);text-align:center}
+    footer{margin-top:30px;text-align:center;color:#888;padding:20px}
+    .notice{background:#fff8e6;border-left:4px solid #ffd27a;padding:10px;border-radius:6px}
+    /* responsive */
+    @media(max-width:880px){.grid{grid-template-columns:1fr}.banner{padding:20px}.container{padding:12px}}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Earn and Grows — Demo</h1>
+    <nav>
+      <a href="#" id="nav-login">Login</a>
+      <a href="#" id="nav-register">Register</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="banner">
+      <h2>ভিডিও দেখে ও ফলো করে ইনকাম (Local Demo)</h2>
+      <p class="small">এই ডেমো ফাইলটি সম্পূর্ণ ক্লায়েন্ট-সাইডে কাজ করে (LocalStorage ব্যবহার করে)।</p>
+      <p style="margin-top:10px"><a class="btn" id="startBtn">শুরু করুন</a></p>
+    </section>
+
+    <div class="grid">
+      <div>
+        <div class="card" id="mainArea">
+          <!-- Dynamic content injected here -->
+          <h3>Welcome</h3>
+          <p class="small">ডান পাশে Register করে একাউন্ট তৈরি করুন। তারপর Login করে Dashboard যান।</p>
+        </div>
+
+        <div class="card" style="margin-top:14px">
+          <h4>How this demo works</h4>
+          <ul class="small">
+            <li>রেজিস্টার করুন → লোগইন করুন → ড্যাশবোর্ডে ভিডিও যোগ করুন (Max 5)</li>
+            <li>ভিডিও প্লে করলে টাইমার স্টার্ট হবে; ১ মিনিট বিলে ১ টাকা যোগ হবে</li>
+            <li>ব্যালেন্স থেকে উইথড্রাল রিকোয়েস্ট করবেন — ডেমোতে রিকোয়েস্ট লোকালি সেভ হবে</li>
+          </ul>
+        </div>
+      </div>
+
+      <aside>
+        <div class="card">
+          <h4>Quick Actions</h4>
+          <div class="small" style="margin-top:8px">
+            <strong>Active user:</strong>
+            <div id="activeUser">— not logged in —</div>
+            <div class="dashboard-stats" style="margin-top:10px">
+              <div class="stat"><div class="small">Balance</div><div id="stat-balance">0</div></div>
+              <div class="stat"><div class="small">Watched (min)</div><div id="stat-minutes">0</div></div>
+            </div>
+          </div>
+
+          <hr style="margin:12px 0">
+          <div>
+            <h5 style="margin:0">Add video (YouTube link)</h5>
+            <small class="small"> সর্বোচ্চ ৫টি ভিডিও যোগ করতে পারবেন</small>
+            <label>Video URL</label>
+            <input id="videoUrl" placeholder="https://www.youtube.com/watch?v=...">
+            <button class="btn" id="addVideoBtn" style="margin-top:10px">Add Video</button>
+
+            <div style="margin-top:12px">
+              <h5 style="margin:0">Your Videos</h5>
+              <div class="video-list" id="videoList"></div>
+            </div>
+          </div>
+
+          <hr style="margin:12px 0">
+
+          <div>
+            <h5 style="margin:0">Withdraw</h5>
+            <label>Amount to withdraw (৳)</label>
+            <input id="withdrawAmount" placeholder="Enter amount">
+            <label style="margin-top:8px">Bkash/Nagad Number</label>
+            <input id="withdrawNumber" placeholder="01XXXXXXXXX">
+            <button class="btn" id="withdrawBtn" style="margin-top:10px">Request Withdraw</button>
+            <div id="withdrawMsg" class="small" style="margin-top:8px;color:green"></div>
+          </div>
+
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <h5>Saved Withdraw Requests</h5>
+          <div id="withdrawList" class="small"></div>
+        </div>
+      </aside>
+    </div>
+
+    <footer>
+      <p class="small">এই ডেমোতে কোনো বাস্তব পেমেন্ট হয় না — এটি শিখতে ও পরীক্ষা করতে তৈরি করা।</p>
+    </footer>
+  </main>
+
+  <!-- Templates / Modals (simple) -->
+  <div id="modal" style="position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.45)">
+    <div style="background:white;padding:18px;border-radius:10px;min-width:320px;max-width:96%;box-shadow:0 10px 40px rgba(0,0,0,0.25)">
+      <div id="modalContent"></div>
+      <div style="text-align:right;margin-top:12px"><button id="closeModal" class="btn">Close</button></div>
+    </div>
+  </div>
+
+  <script>
+    // Simple client-side demo using localStorage. Not secure for production.
+    // Data model: users stored under 'eg_users' as object {email:{name,password,balance,minutes,videos:[],withdraws:[]}}
+
+    const qs = s => document.querySelector(s);
+    const qsa = s => document.querySelectorAll(s);
+
+    function loadUsers(){
+      return JSON.parse(localStorage.getItem('eg_users')||'{}');
+    }
+    function saveUsers(u){ localStorage.setItem('eg_users', JSON.stringify(u)); }
+
+    function setActive(email){ localStorage.setItem('eg_active', email||''); renderHeader(); renderSidebar(); }
+    function getActive(){ return localStorage.getItem('eg_active')||'' }
+
+    function renderHeader(){
+      const a = getActive();
+      qs('#activeUser').textContent = a ? a : '— not logged in —';
+    }
+
+    function renderSidebar(){
+      const users = loadUsers();
+      const a = getActive();
+      const u = users[a];
+      qs('#stat-balance').textContent = u? (u.balance||0) : 0;
+      qs('#stat-minutes').textContent = u? (u.minutes||0) : 0;
+      renderVideoList(); renderWithdrawList();
+    }
+
+    // Modal utilities
+    function openModal(html){ qs('#modalContent').innerHTML = html; qs('#modal').style.display='flex'; }
+    qs('#closeModal').addEventListener('click', ()=>{ qs('#modal').style.display='none'; })
+
+    // Register & Login forms
+    function showRegister(){
+      openModal(`<h3>Register</h3>
+        <label>Name</label><input id='r_name'>
+        <label>Email</label><input id='r_email' placeholder='email@example.com'>
+        <label>Password</label><input id='r_pass' type='password'>
+        <div style='text-align:right;margin-top:10px'><button id='doRegister' class='btn'>Create</button></div>`);
+      qs('#doRegister').addEventListener('click', ()=>{
+        const name=qs('#r_name').value.trim(); const email=qs('#r_email').value.trim(); const pass=qs('#r_pass').value.trim();
+        if(!name||!email||!pass){ alert('সবগুলো ফিল্ড পূরণ করুন'); return; }
+        const users = loadUsers(); if(users[email]){ alert('This email already registered'); return; }
+        users[email]={name:name,password:pass,balance:0,minutes:0,videos:[],withdraws:[]}; saveUsers(users); setActive(email);
+        qs('#modal').style.display='none'; renderSidebar(); alert('Registered & logged in as '+email);
+      })
+    }
+
+    function showLogin(){
+      openModal(`<h3>Login</h3>
+        <label>Email</label><input id='l_email' placeholder='email@example.com'>
+        <label>Password</label><input id='l_pass' type='password'>
+        <div style='text-align:right;margin-top:10px'><button id='doLogin' class='btn'>Login</button></div>`);
+      qs('#doLogin').addEventListener('click', ()=>{
+        const email=qs('#l_email').value.trim(); const pass=qs('#l_pass').value.trim();
+        const users = loadUsers(); if(!users[email]||users[email].password!==pass){ alert('Invalid credentials'); return; }
+        setActive(email); qs('#modal').style.display='none'; renderSidebar(); alert('Logged in as '+email);
+      })
+    }
+
+    // Add video
+    qs('#addVideoBtn').addEventListener('click', ()=>{
+      const url = qs('#videoUrl').value.trim(); if(!url) return alert('Put video URL');
+      const a = getActive(); if(!a) return alert('Please login first');
+      const users = loadUsers(); const u = users[a]; if(u.videos.length>=5) return alert('Max 5 videos allowed');
+      // extract video id if YouTube
+      let vid = url;
+      const m = url.match(/[?&]v=([^&]+)/);
+      if(m) vid = 'https://www.youtube.com/embed/'+m[1]+'?rel=0';
+      else if(url.includes('youtube.com/embed/')) vid = url; // accept embed
+      u.videos.push(vid); saveUsers(users); qs('#videoUrl').value=''; renderSidebar();
+    })
+
+    function renderVideoList(){
+      const list = qs('#videoList'); list.innerHTML=''; const a = getActive(); if(!a){ list.innerHTML='<div class="small">Login to add videos</div>'; return; }
+      const users = loadUsers(); const u = users[a]; if(!u || u.videos.length===0){ list.innerHTML='<div class="small">No videos yet</div>'; return; }
+      u.videos.forEach((v,i)=>{
+        const div = document.createElement('div'); div.className='video-item';
+        div.innerHTML = `<div style="flex:1"><small>#${i+1}</small><div style='font-size:13px;word-break:break-all'>${v}</div></div>
+          <div style='display:flex;flex-direction:column;gap:6px'><button data-idx='${i}' class='watchBtn'>Watch</button><button data-idx='${i}' class='delBtn' style='background:#ff6b6b'>Delete</button></div>`;
+        list.appendChild(div);
+      })
+      qsa('.watchBtn').forEach(b=>b.addEventListener('click', e=>openPlayer(parseInt(e.target.dataset.idx))));
+      qsa('.delBtn').forEach(b=>b.addEventListener('click', e=>{ if(!confirm('Delete this video?')) return; const idx=parseInt(e.target.dataset.idx); const users=loadUsers(); const u=users[getActive()]; u.videos.splice(idx,1); saveUsers(users); renderSidebar(); }))
+    }
+
+    // Player + timer
+    let watchInterval=null; let watchSeconds=0; let currentPlaying=null;
+    function openPlayer(idx){
+      const users = loadUsers(); const a=getActive(); if(!a) return alert('Login first'); const u=users[a]; const v=u.videos[idx];
+      openModal(`<h3>Video Player</h3>
+        <div style='display:flex;gap:12px;flex-direction:column'>
+          <div style='aspect-ratio:16/9'><iframe id='playerFrame' src='${v}' frameborder='0' allow='autoplay; encrypted-media' style='width:100%;height:100%;border-radius:8px'></iframe></div>
+          <div style='display:flex;gap:10px;align-items:center;justify-content:space-between'>
+            <div><strong>Time watched:</strong> <span id='watchTime'>0:00</span></div>
+            <div><button id='startWatch' class='btn'>Start</button> <button id='stopWatch' style='background:#ff6b6b;color:#fff;border:0;padding:8px 12px;border-radius:8px'>Stop</button></div>
+          </div>
+        </div>`);
+      qs('#startWatch').addEventListener('click', ()=>startWatching(idx));
+      qs('#stopWatch').addEventListener('click', stopWatching);
+      currentPlaying = {user:getActive(),idx:idx};
+    }
+
+    function startWatching(idx){ if(watchInterval) return alert('Already watching'); watchSeconds=0; qs('#watchTime').textContent='0:00';
+      watchInterval = setInterval(()=>{
+        watchSeconds++;
+        const mm = Math.floor(watchSeconds/60); const ss = watchSeconds%60; qs('#watchTime').textContent = mm+':'+(ss<10? '0'+ss: ss);
+        // if reached 60 seconds -> credit 1 taka and reset timer to 0
+        if(watchSeconds>=60){ creditMinute(); watchSeconds=0; }
+      },1000);
+    }
+    function stopWatching(){ if(watchInterval){ clearInterval(watchInterval); watchInterval=null; watchSeconds=0; qs('#watchTime').textContent='0:00'; alert('Stopped'); } }
+
+    function creditMinute(){ const users = loadUsers(); const a=getActive(); if(!a) return; const u = users[a]; u.minutes = (u.minutes||0)+1; u.balance = (u.balance||0)+1; saveUsers(users); renderSidebar(); }
+
+    // Withdraw
+    qs('#withdrawBtn').addEventListener('click', ()=>{
+      const amt = parseFloat(qs('#withdrawAmount').value||0); const num = qs('#withdrawNumber').value.trim(); const a=getActive(); if(!a) return alert('Login first');
+      const users = loadUsers(); const u = users[a]; if(!amt || amt<=0) return alert('Enter amount'); if(amt>u.balance) return alert('Not enough balance'); if(!num) return alert('Enter number');
+      const req = {amount:amt,number:num,date:new Date().toLocaleString(),status:'pending'}; u.withdraws.push(req); u.balance-=amt; saveUsers(users); qs('#withdrawMsg').textContent='Withdraw requested'; qs('#withdrawAmount').value=''; qs('#withdrawNumber').value=''; renderSidebar();
+    })
+
+    function renderWithdrawList(){ const a=getActive(); const el = qs('#withdrawList'); el.innerHTML=''; if(!a) return el.innerHTML='<div class="small">Login to see requests</div>';
+      const users = loadUsers(); const u = users[a]; if(!u || !u.withdraws || u.withdraws.length===0) return el.innerHTML='<div class="small">No withdraw requests</div>';
+      u.withdraws.slice().reverse().forEach(w=>{ const d = document.createElement('div'); d.style.marginBottom='8px'; d.innerHTML = `<strong>৳${w.amount}</strong> • ${w.number} • <span class='small'>${w.date}</span> • <em>${w.status}</em>`; el.appendChild(d); })
+    }
+
+    // Navigation
+    qs('#nav-register').addEventListener('click', (e)=>{ e.preventDefault(); showRegister(); });
+    qs('#nav-login').addEventListener('click', (e)=>{ e.preventDefault(); showLogin(); });
+    qs('#startBtn').addEventListener('click', ()=>{ if(getActive()) alert('Already logged in'); else showRegister(); });
+
+    // Init
+    (function init(){ renderHeader(); renderSidebar(); })();
+  </script>
+</body>
+</html>
